@@ -1,0 +1,22 @@
+# Tests and Deploys site if test is successful 
+# Hello world for now.
+
+name: Test-and-Deploys
+
+on:
+  pull_request:
+  push:
+    branch: [main]
+
+jobs:
+  test:
+    os: ubuntu-latest
+    steps:
+        run: echo "Hello, World"
+        run: echo "Hello, World"
+  
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+        run: echo "Deploy! Deploy!"
