@@ -19,7 +19,7 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --exclude linkedin.com site/*.html   # LinkedIn blocks bots, so skip it
+          args: --root-dir ${{ github.workspace }}/site --exclude linkedin.com site/*.html   # LinkedIn blocks bots, so skip it
 
   deploy:
     needs: test
