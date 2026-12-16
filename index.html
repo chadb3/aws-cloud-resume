@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chad Bachman | Production Operations &amp; Cloud Engineer</title>
+  <meta name="description" content="Chad Bachman: Production Operations / NOC Engineer, AWS Certified Solutions Architect – Associate, building toward Cloud Operations roles.">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1d2330;
+      --muted: #5b6475;
+      --line: #e3e6ec;
+      --accent: #0b6e4f;
+      --accent-soft: #e4f2ec;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1218;
+        --card: #161a22;
+        --text: #e6e9ef;
+        --muted: #9aa3b2;
+        --line: #262c38;
+        --accent: #4cc38a;
+        --accent-soft: #1a2b24;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+
+    header { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .prompt { font: 13px var(--mono); color: var(--muted); margin: 0 0 10px; }
+    .prompt span { color: var(--accent); }
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--card); color: var(--text); font-size: 0.95rem;
+    }
+    .links a:hover, .links a:focus-visible { border-color: var(--accent); text-decoration: none; }
+    .links svg { width: 18px; height: 18px; fill: currentColor; }
+
+    section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+    h2 {
+      font: 600 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); margin: 0 0 16px;
+    }
+    p { margin: 0 0 12px; }
+
+    .certs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .certs li {
+      display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+      padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    }
+    .certs .yr { font: 13px var(--mono); color: var(--muted); white-space: nowrap; }
+    .certs a { color: var(--text); }
+    .certs a:hover, .certs a:focus-visible { color: var(--accent); text-decoration: none; }
+    .certs .verify { font: 12px var(--mono); color: var(--accent); margin-left: 8px; white-space: nowrap; }
+
+    .skills { display: grid; gap: 14px; }
+    .skill-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; }
+    .skill-row h3 { font-size: 0.95rem; margin: 0; padding-top: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-size: 0.85rem; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--text);
+    }
+
+    .job { margin-bottom: 26px; }
+    .job:last-child { margin-bottom: 0; }
+    .company { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; }
+    .company h3 { margin: 0; font-size: 1.15rem; }
+    .meta { font: 13px var(--mono); color: var(--muted); }
+    .position { margin: 0 0 22px; padding-left: 16px; border-left: 2px solid var(--line); }
+    .position:last-child { margin-bottom: 0; }
+    .position-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
+    .position h4 { margin: 0; font-size: 1rem; }
+    ul.bullets { margin: 0; padding-left: 20px; }
+    ul.bullets li { margin-bottom: 6px; }
+
+    .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+    .edu h3 { margin: 0; font-size: 1.05rem; }
+
+    footer { margin-top: 40px; font: 12px var(--mono); color: var(--muted); text-align: center; }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 32px 18px 48px; }
+      .skill-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media print {
+      :root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --line: #ccc; --accent: #0b6e4f; --accent-soft: #eee; }
+      .wrap { padding: 0; max-width: none; }
+      .prompt, footer { display: none; }
+      section { padding: 14px 0; break-inside: avoid-page; }
+      .links a::after { content: " (" attr(href) ")"; font-size: 0.8em; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="prompt"><span>$</span> whoami</p>
+      <h1>Chad Bachman</h1>
+      <p class="role">Production Operations / NOC Engineer &middot; AWS Certified Solutions Architect</p>
+      <nav class="links" aria-label="Profiles">
+        <a href="https://www.linkedin.com/in/chad-bachman-169827a4" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/chadb3" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <p>Production Operations / NOC Engineer with 10 years at Netsmart Technologies supporting healthcare software across hosted, self-hosted, and AWS environments. AWS Certified Solutions Architect – Associate. Experienced in incident response, Linux and Windows Server troubleshooting, and clear escalation during major outages.</p>
+      <p>Building toward Cloud Operations roles with hands-on Python, Bash, PowerShell, and CI/CD automation.</p>
+    </section>
+
+    <section aria-labelledby="certifications">
+      <h2 id="certifications">Certifications</h2>
+<ul class="certs">
+  <li>
+    <a href="https://www.credly.com/badges/347f31fe-da16-4c93-b388-07f84554f178" target="_blank" rel="noopener noreferrer">AWS Certified Solutions Architect – Associate <span class="verify">Verify ↗</span></a>
+    <span class="yr">2025</span>
+  </li>
+  <li>
+    <a href="https://www.credly.com/badges/78c13cfe-4187-470f-a27a-5e3aafe6a0f6" target="_blank" rel="noopener noreferrer">AWS Certified AI Practitioner <span class="verify">Verify ↗</span></a>
+    <span class="yr">2026</span>
+  </li>
+  <li>
+    <a href="https://www.credly.com/badges/9ac8e7d0-1c5f-4b57-b01e-d8fa85f8ed41" target="_blank" rel="noopener noreferrer">AWS Certified Cloud Practitioner <span class="verify">Verify ↗</span></a>
+    <span class="yr">2023 &middot; renewed 2025</span>
+	
+  </li>
+</ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical Skills</h2>
+      <div class="skills">
+        <div class="skill-row">
+          <h3>Operations</h3>
+          <div class="tags"><span>Incident response &amp; triage</span><span>Production monitoring &amp; alerting</span><span>Escalation management</span><span>Incident documentation</span></div>
+        </div>
+        <div class="skill-row">
+          <h3>Systems</h3>
+          <div class="tags"><span>Linux (SSH, systemctl, journalctl, top)</span><span>Windows Server (RDP, services, Event Viewer)</span><span>VMware ESXi / vSphere</span></div>
+        </div>
+        <div class="skill-row">
+          <h3>Cloud &amp; Networking</h3>
+          <div class="tags"><span>AWS EC2</span><span>EBS</span><span>S3</span><span>IAM</span><span>VPC &amp; security groups</span><span>Route 53</span><span>DNS</span></div>
+        </div>
+        <div class="skill-row">
+          <h3>Scripting &amp; Code</h3>
+          <div class="tags"><span>Python (boto3)</span><span>Bash</span><span>PowerShell</span><span>C#</span><span>SQL</span></div>
+        </div>
+        <div class="skill-row">
+          <h3>DevOps Tools</h3>
+          <div class="tags"><span>Jenkins</span><span>Git</span><span>GitHub</span><span>GitHub Actions (CI for C# unit tests)</span><span>Ticketing &amp; incident platforms</span><span>Log analysis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <div class="job">
+        <div class="company">
+          <h3>Netsmart Technologies</h3>
+          <span class="meta">Overland Park, KS</span>
+        </div>
+
+        <div class="position">
+          <div class="position-head">
+            <h4>Production Operations / NOC Engineer</h4>
+            <span class="meta">2022 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Respond to production incidents across hosted and self-hosted client environments, performing triage, isolation, and escalation to engineering teams.</li>
+            <li>Monitor system health, service uptime, and client-impacting alerts during overnight (6pm–6am) operations, working with a high degree of autonomy.</li>
+            <li>Troubleshoot Linux and Windows servers using SSH, RDP, systemctl, Event Viewer, and log analysis.</li>
+            <li>Support AWS-hosted workloads, responding to EC2 issues and EBS disk-capacity alerts by running Jenkins jobs to extend volumes before they impact clients.</li>
+            <li>Supported response to major outages, including the 2024 CrowdStrike incident, providing real-time updates and technical context to stakeholders.</li>
+            <li>Collaborate with engineering, cloud teams, and service delivery managers to move incidents forward and ensure accurate shift handoffs.</li>
+            <li>Maintain detailed incident documentation and contribute to post-incident reviews.</li>
+          </ul>
+        </div>
+
+        <div class="position">
+          <div class="position-head">
+            <h4>Solutions Support Representative</h4>
+            <span class="meta">2016 – 2022</span>
+          </div>
+          <ul class="bullets">
+            <li>Served as the overnight (6pm–6am) first point of contact for client IT teams and super users reporting technical and application issues via phone and online channels.</li>
+            <li>Triaged major client-impacting issues after hours and, for two products, was authorized to page on-call Level 2 support directly, maintaining a strong record of accurate escalation decisions.</li>
+            <li>Documented support requests with clear notes on symptoms, troubleshooting steps, and escalation details, ensuring clean handoffs to escalation teams.</li>
+            <li>Collaborated with internal teams and client stakeholders to resolve client issues in healthcare software used in behavioral health, human services, and post-acute care.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="edu">
+        <div>
+          <h3>Kansas State University</h3>
+          <p>Bachelor of Science, Information Systems</p>
+        </div>
+        <span class="meta">Manhattan, KS &middot; Dec 2014</span>
+      </div>
+    </section>
+
+    <footer>Hosted on Amazon S3</footer>
+  </main>
+</body>
+</html>
