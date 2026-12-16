@@ -17,6 +17,7 @@ jobs:
   
   deploy:
     needs: test
+    if: "true"
     runs-on: ubuntu-latest
     steps:
         run: echo "Deploy! Deploy!"
