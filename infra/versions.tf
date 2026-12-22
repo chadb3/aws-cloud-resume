@@ -1,6 +1,6 @@
 terraform {
   //target version (installed on pc/vm)
-  required_version = "~>v1.17.3"
+  required_version = "~>1.17"
 
   required_providers {
     aws = {
@@ -16,6 +16,6 @@ terraform {
 provider "aws" {
   region = "us-east-1"
   default_tags {
-    tags = { Project = "Cloud-Resume", ManagedBy = "terraform" }
+    tags = {Owner="chad",Environment="prod", Project = "Cloud-Resume", ManagedBy = "terraform" }
   }
 }
