@@ -1,0 +1,52 @@
+name: test-oidc   # TEMPORARY: delete after the Phase 1 checkpoint passes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  # On a pull request: the plan role should work...
+  plan-role:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.TF_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+      - run: aws sts get-caller-identity
+
+  # ...and the apply role should be REFUSED. This job passes only if the assume fails.
+  apply-role-blocked-on-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - id: assume
+        continue-on-error: true
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.TF_APPLY_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Confirm the apply role was refused
+        run: |
+          if [ "${{ steps.assume.outcome }}" = "success" ]; then
+            echo "Apply role was assumed from a pull request. Check its trust policy!"
+            exit 1
+          fi
+          echo "Apply role correctly refused on a pull request."
+
+  # On main (after merging): the apply role should work.
+  apply-role:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.TF_APPLY_ROLE_ARN }}
+          aws-region: us-east-1
+      - run: aws sts get-caller-identity
